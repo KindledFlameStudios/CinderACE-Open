@@ -1,0 +1,11 @@
+{
+  "name": "cinderace",
+  "version": "1.0.7",
+  "private": true,
+  "description": "Free, local-first AI chat exporter for Chromium browsers.",
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.js\"",
+    "baseline": "node scripts/baseline-inventory.js"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Chat Name Replacer Settings</title>
+  <style>
+    /* CSS */
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Chat Name Replacer Settings</h1>
+  </header>
+  <main>
+    <section id="presets-section">
+      <h2>Name Presets</h2>
+      <p>Manage your name presets for user and AI names.</p>
+      <button id="add-preset">Add New Preset</button>
+      <ul id="presets-list"></ul>
+    </section>
+
+    <section id="export-settings">
+      <h2>Export Settings</h2>
+      <div class="form-group">
+        <label>Default Export Format:</label>
+        <div class="radio-group">
+          <label><input type="radio" name="export-format" value="markdown" checked> Markdown</label>
+          <label><input type="radio" name="export-format" value="html"> HTML</label>
+          <label><input type="radio" name="export-format" value="plaintext"> Plain Text</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label><input type="checkbox" id="include-timestamps"> Include timestamps in export</label>
+      </div>
+      <div class="form-group">
+        <label><input type="checkbox" id="include-metadata"> Include metadata (conversation info) in export</label>
+      </div>
+    </section>
+
+    <section id="template-section">
+      <h2>Custom Export Template</h2>
+      <p>Define a custom template for exported conversations. Use placeholders: {{timestamp}}, {{userName}}, {{aiName}}, {{#each messages}}...{{/each}} etc.</p>
+      <textarea id="template-editor" rows="10" placeholder="Enter your template..."></textarea>
+      <h3>Preview</h3>
+      <pre id="template-preview"></pre>
+    </section>
+
+    <section id="appearance-section">
+      <h2>Appearance</h2>
+      <div class="form-group">
+        <label for="theme-selector">Theme:</label>
+        <select id="theme-selector">
+          <option value="auto">Auto (follow system)</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </div>
+    </section>
+
+    <section id="import-export-section">
+      <h2>Import / Export Settings</h2>
+      <p>Backup your settings or import from a file.</p>
+      <button id="export-btn">Export Settings</button>
+      <input type="file" id="import-input" accept=".json" style="display: none;">
+      <button id="import-btn" onclick="document.getElementById('import-input').click()">Import Settings</button>
+    </section>
+
+    <section id="storage-info">
+      <p>Storage used: <span id="storage-indicator">0%</span></p>
+    </section>
+
+    <div class="actions">
+      <button id="save-btn">Save All Changes</button>
+      <button id="reset-btn">Reset to Defaults</button>
+    </div>
+  </main>
+
+  <!-- Modal for adding/editing presets -->
+  <div id="preset-modal" class="modal" hidden>
+    <div class="modal-content">
+      <h3>Add/Edit Preset</h3>
+      <form id="preset-form">
+        <div class="form-group">
+          <label for="preset-name">Preset Name</label>
+          <input type="text" id="preset-name" required>
+        </div>
+        <div class="form-group">
+          <label for="preset-user">Your Name (User)</label>
+          <input type="text" id="preset-user" required>
+        </div>
+        <div class="form-group">
+          <label for="preset-ai">AI Name</label>
+          <input type="text" id="preset-ai" required>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="modal-cancel">Cancel</button>
+          <button type="submit" id="modal-save">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Alert toast -->
+  <div id="alert-toast" class="toast" hidden></div>
+
+  <script src="settings.js"></script>
+</body>
+</html>

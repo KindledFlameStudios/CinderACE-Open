@@ -1,0 +1,147 @@
+{
+  "manifest_version": 3,
+  "name": "CinderACE - Universal AI Chat Exporter",
+  "version": "1.0.7",
+  "description": "Free AI chat exports from 13 platform adapters. Dated coverage; 7 formats including PDF, plus ZIP. No CinderACE account.",
+  "permissions": [
+    "storage",
+    "downloads",
+    "activeTab",
+    "scripting",
+    "identity",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "https://claude.ai/*",
+    "https://chat.openai.com/*",
+    "https://chatgpt.com/*",
+    "https://gemini.google.com/*",
+    "https://grok.x.ai/*",
+    "https://grok.com/*",
+    "https://grok.x.com/*",
+    "https://assets.grok.com/*",
+    "https://lh3.googleusercontent.com/*",
+    "https://lh3.google.com/*",
+    "https://chat.deepseek.com/*",
+    "https://www.perplexity.ai/*",
+    "https://chat.qwen.ai/*",
+    "https://cdn.qwenlm.ai/*",
+    "https://copilot.microsoft.com/*",
+    "https://m365.cloud.microsoft/*",
+    "https://kindroid.ai/*",
+    "https://storage.kindroid.ai/*",
+    "https://beta.nomi.ai/*",
+    "https://nomi.ai/*",
+    "https://character.ai/*",
+    "https://characterai.io/*",
+    "https://chat.mistral.ai/*",
+    "https://mistralaichatupprodswe.blob.core.windows.net/*",
+    "https://pi.ai/*",
+    "https://api.notion.com/*",
+    "https://www.googleapis.com/*",
+    "https://oauth2.googleapis.com/*",
+    "https://api.dropboxapi.com/*",
+    "https://content.dropboxapi.com/*",
+    "https://www.dropbox.com/*",
+    "https://payments.kindledflamestudios.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "popup.html"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://claude.ai/*"],
+      "js": ["media-fetch.js", "claude-scraper.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://chat.openai.com/*", "https://chatgpt.com/*"],
+      "js": ["media-fetch.js", "chatgpt-scraper.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://gemini.google.com/*"],
+      "js": ["media-fetch.js", "gemini-scraper.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://grok.x.ai/*", "https://grok.com/*", "https://grok.x.com/*"],
+      "js": ["media-fetch.js", "grok-scraper.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://chat.deepseek.com/*"],
+      "js": ["media-fetch.js", "deepseek-scraper.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.perplexity.ai/*"],
+      "js": ["media-fetch.js", "perplexity-scraper.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://chat.qwen.ai/*"],
+      "js": ["media-fetch.js", "qwen-scraper.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://copilot.microsoft.com/*", "https://m365.cloud.microsoft/*"],
+      "js": ["media-fetch.js", "copilot-scraper.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://kindroid.ai/*"],
+      "js": ["media-fetch.js", "kindroid-scraper.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://beta.nomi.ai/*", "https://nomi.ai/*"],
+      "js": ["media-fetch.js", "nomi-scraper.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://character.ai/*"],
+      "js": ["media-fetch.js", "characterai-scraper.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://chat.mistral.ai/*"],
+      "js": ["media-fetch.js", "mistral-scraper.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://pi.ai/*"],
+      "js": ["media-fetch.js", "pi-scraper.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["qwen-fiber-extract.js"],
+      "matches": ["https://chat.qwen.ai/*"]
+    },
+    {
+      "resources": ["grok-fiber-extract.js"],
+      "matches": ["https://grok.com/*", "https://x.com/*"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

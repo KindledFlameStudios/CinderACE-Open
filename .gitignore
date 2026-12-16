@@ -1,0 +1,19 @@
+# CinderACE Shield
+# Browser extension fort.
+
+*.zip
+.env
+.env.*
+node_modules/
+dist/
+build/
+.claude/
+.cline/
+*.log
+tests/fixtures/export-themes/*.pdf
+tests/fixtures/export-themes/*.png
+tests/fixtures/export-themes/rendered/
+tests/fixtures/export-themes/render-report.json
+.DS_Store
+pushgit.sh
+work/

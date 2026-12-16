@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>CinderACE</title>
+  <style>
+    /* CSS variables for theming - Kindled Flame */
+    :root {
+      --bg-primary: #141414;
+      --bg-secondary: #1e1e1e;
+      --text-primary: #f0f0f0;
+      --text-secondary: #a0a0a0;
+      --accent-color: #e8720c;
+      --accent-hover: #ff8c2a;
+      --border-color: #333;
+      --ember-glow: #e8720c;
+    }
+    body {
+      width: 400px;
+      box-sizing: border-box;
+      margin: 0;
+      padding: 3px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+      background: linear-gradient(135deg, #e8720c, #ff6a00, #e8720c);
+      color: var(--text-primary);
+    }
+    .popup-inner {
+      background-color: var(--bg-primary);
+      border-radius: 6px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      min-height: 420px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 18px;
+      margin: 0;
+      color: #fff;
+    }
+    h1 .ember { color: var(--ember-glow); }
+    #theme-toggle {
+      display: none;
+    }
+    .section {
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .platform-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+    }
+    .platform-btn {
+      width: 36px;
+      height: 36px;
+      padding: 4px;
+      border: 2px solid var(--border-color);
+      background-color: var(--bg-secondary);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .platform-btn img {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+    .platform-btn:hover {
+      border-color: var(--ember-glow);
+      transform: scale(1.1);
+    }
+    .platform-btn.active {
+      background-color: var(--accent-color);
+      border-color: var(--accent-color);
+      box-shadow: 0 0 8px rgba(232, 114, 12, 0.5);
+    }
+    .radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 16px;
+      margin-top: 8px;
+    }
+    .radio-label {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .radio-label.disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+    .bulk-label {
+      width: 100%;
+      padding-top: 6px;
+      margin-top: 2px;
+      border-top: 1px solid rgba(255,112,0,0.2);
+    }
+    .radio-label input[type="radio"],
+    .checkbox-label input[type="checkbox"] {
+      accent-color: var(--ember-glow);
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .input-row label {
+      font-size: 13px;
+      min-width: 60px;
+    }
+    .input-row input[type="text"] {
+      flex: 1;
+      padding: 6px 8px;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      background-color: var(--bg-secondary);
+      color: var(--text-primary);
+      font-size: 13px;
+    }
+    .input-row input[type="text"]:focus {
+      outline: none;
+      border-color: var(--ember-glow);
+    }
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    #export-btn {
+      width: 100%;
+      padding: 10px;
+      background: linear-gradient(135deg, #e8720c, #ff6a00);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s, box-shadow 0.2s;
+    }
+    #export-btn:hover {
+      opacity: 0.95;
+      box-shadow: 0 0 12px rgba(232, 114, 12, 0.4);
+    }
+    #export-selfies-btn:hover {
+      opacity: 0.95;
+      box-shadow: 0 0 12px rgba(147, 51, 234, 0.4);
+    }
+    #export-videos-btn:hover {
+      opacity: 0.95;
+      box-shadow: 0 0 12px rgba(220, 38, 38, 0.4);
+    }
+    #export-voice-calls-btn:hover {
+      opacity: 0.95;
+      box-shadow: 0 0 12px rgba(59, 130, 246, 0.4);
+    }
+    #status-message {
+      margin-top: 12px;
+      font-size: 12px;
+      text-align: center;
+      min-height: 16px;
+    }
+    /* ACE-03: bundled capability-catalog status — a quiet secondary region
+       under the platform grid. Deliberately plain: one line plus a small
+       progressive-disclosure block, no badges, separate from job status. */
+    .catalog-status {
+      margin-top: 8px;
+      font-size: 10px;
+      line-height: 1.45;
+      color: var(--text-primary);
+      opacity: 0.8;
+    }
+    .catalog-status summary {
+      cursor: pointer;
+      font-size: 10px;
+      opacity: 0.65;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .catalog-status .catalog-notes {
+      margin-top: 6px;
+      padding: 6px 8px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      white-space: pre-line;
+    }
+    .bottom-group {
+      margin-top: auto;
+    }
+    .status-message.info {
+      color: var(--text-primary);
+    }
+    .status-message.success {
+      color: #10b981;
+    }
+    .status-message.error {
+      color: #ef4444;
+    }
+    /* Side panel responsive — applied via JS class, NOT media query */
+    body.sidepanel-mode {
+      width: 100% !important;
+      height: 100vh;
+      padding: 3px;
+      background: linear-gradient(135deg, #e8720c, #ff6a00, #e8720c);
+    }
+    body.sidepanel-mode .popup-inner {
+      padding: 12px;
+      min-height: calc(100vh - 6px);
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+    }
+    body.sidepanel-mode .sidepanel-brand {
+      display: flex !important;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      opacity: 1;
+      padding: 20px 0;
+      pointer-events: none;
+      user-select: none;
+    }
+    body.sidepanel-mode .sidepanel-brand img {
+      max-width: 90%;
+      max-height: 300px;
+      object-fit: contain;
+    }
+    body.sidepanel-mode .header h1 {
+      font-size: 16px;
+    }
+    body.sidepanel-mode .section {
+      margin-bottom: 12px;
+    }
+    body.sidepanel-mode .platform-btn {
+      width: 32px;
+      height: 32px;
+    }
+    body.sidepanel-mode .platform-btn img {
+      width: 20px;
+      height: 20px;
+    }
+    body.sidepanel-mode .radio-group {
+      gap: 8px 12px;
+    }
+    body.sidepanel-mode .radio-label,
+    body.sidepanel-mode .bulk-label {
+      font-size: 12px;
+    }
+    body.sidepanel-mode .input-row label {
+      min-width: 50px;
+      font-size: 12px;
+    }
+    body.sidepanel-mode .input-row input[type="text"] {
+      font-size: 12px;
+      padding: 5px 6px;
+    }
+    body.sidepanel-mode #export-btn {
+      padding: 9px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="popup-inner">
+  <div class="header">
+    <h1>🔥 Cinder<span class="ember">ACE</span></h1>
+    <div style="display:flex; align-items:center; gap:6px;">
+      <button id="theme-toggle" aria-label="Toggle theme" style="display:none;">🌙</button>
+      <button id="sidepanel-btn" aria-label="Toggle side panel" title="Toggle side panel mode" style="
+        background: none;
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        color: var(--text-secondary);
+        font-size: 15px;
+        cursor: pointer;
+        padding: 4px 7px;
+        transition: all 0.2s;
+      ">📌</button>
+      <button id="settings-toggle" aria-label="Settings" title="Integrations & Settings" style="
+        background: none;
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        color: var(--text-secondary);
+        font-size: 16px;
+        cursor: pointer;
+        padding: 4px 8px;
+        transition: all 0.2s;
+      ">⚙️</button>
+    </div>
+  </div>
+
+  <!-- ===== EXPORT VIEW (default) ===== -->
+  <div id="view-export">
+
+  <div class="section">
+    <div class="section-title">Platform</div>
+    <div class="platform-buttons">
+      <button class="platform-btn" data-platform="claude" title="Claude"><img src="icons/platforms/claude.png" alt="Claude"></button>
+      <button class="platform-btn" data-platform="chatgpt" title="ChatGPT"><img src="icons/platforms/chatgpt.png" alt="ChatGPT"></button>
+      <button class="platform-btn" data-platform="gemini" title="Gemini"><img src="icons/platforms/gemini.png" alt="Gemini"></button>
+      <button class="platform-btn" data-platform="grok" title="Grok"><img src="icons/platforms/grok.png" alt="Grok"></button>
+      <button class="platform-btn" data-platform="deepseek" title="DeepSeek"><img src="icons/platforms/deepseek.png" alt="DeepSeek"></button>
+      <button class="platform-btn" data-platform="perplexity" title="Perplexity"><img src="icons/platforms/perplexity.png" alt="Perplexity"></button>
+      <button class="platform-btn" data-platform="qwen" title="Qwen"><img src="icons/platforms/qwen.png" alt="Qwen"></button>
+      <button class="platform-btn" data-platform="copilot" title="Copilot"><img src="icons/platforms/copilot.png" alt="Copilot"></button>
+      <button class="platform-btn" data-platform="kindroid" title="Kindroid"><img src="icons/platforms/kindroid.png" alt="Kindroid"></button>
+      <button class="platform-btn" data-platform="nomi" title="Nomi"><img src="icons/platforms/nomi.png" alt="Nomi"></button>
+      <button class="platform-btn" data-platform="characterai" title="Character.ai"><img src="icons/platforms/characterai.png" alt="Character.ai"></button>
+      <button class="platform-btn" data-platform="mistral" title="Mistral Le Chat"><img src="icons/platforms/mistral.png" alt="Mistral"></button>
+      <button class="platform-btn" data-platform="pi" title="Pi"><img src="icons/platforms/pi.png" alt="Pi"></button>
+    </div>
+    <!-- ACE-03: dated capability-catalog status. Separate region from
+         #status-message (job results live there); lifecycle / access /
+         capability coverage are catalog dimensions, never a job verdict. -->
+    <div id="platform-catalog-status" class="catalog-status" role="status" aria-live="polite">
+      <div id="platform-catalog-line">Checking capability coverage…</div>
+      <details id="platform-catalog-details" style="display:none;">
+        <summary>Capability notes for this platform</summary>
+        <div id="platform-catalog-notes" class="catalog-notes"></div>
+      </details>
+    </div>
+  </div>
+
+  <div class="bottom-group">
+  <div class="section">
+    <div class="section-title">Export Format</div>
+    <div class="radio-group">
+      <label class="radio-label">
+        <input type="radio" name="format" value="markdown" checked>
+        Markdown
+      </label>
+      <label class="radio-label">
+        <input type="radio" name="format" value="html">
+        HTML
+      </label>
+      <label class="radio-label">
+        <input type="radio" name="format" value="txt">
+        Plain Text
+      </label>
+      <label class="radio-label">
+        <input type="radio" name="format" value="json">
+        JSON (cleaned)
+      </label>
+      <label class="radio-label">
+        <input type="radio" name="format" value="jsonl">
+        JSONL
+      </label>
+      <label class="radio-label">
+        <input type="radio" name="format" value="jsonl-clean">
+        JSONL (No Thinking)
+      </label>
+      <label class="radio-label">
+        <input type="radio" name="format" value="pdf" title="Uses bundled fonts. If a character is unsupported, try HTML.">
+        PDF (local download)
+      </label>
+      <label class="radio-label bulk-label">
+        <input type="radio" name="format" value="bulk">
+        All Formats (ZIP)
+      </label>
+    </div>
+    <div style="margin-top:6px; color:var(--text-secondary); font-size:10px; line-height:1.4;">
+      JSON is a cleaned conversation export. It removes URLs and search artifacts, expands voice-call turns, and omits attachment payloads and research logs. It is not a complete archive or a sole source for memory ingestion.
+    </div>
+  </div>
+
+  <!-- Export Destination -->
+  <div class="section">
+    <div class="section-title">Export To</div>
+    <div class="radio-group">
+      <label class="radio-label">
+        <input type="radio" name="destination" value="download" checked>
+        💾 Download
+      </label>
+      <label class="radio-label">
+        <input type="radio" name="destination" value="gdrive">
+        📁 Google Drive
+      </label>
+      <label class="radio-label">
+        <input type="radio" name="destination" value="notion">
+        📓 Notion
+      </label>
+      <label class="radio-label">
+        <input type="radio" name="destination" value="dropbox">
+        📦 Dropbox
+      </label>
+    </div>
+  </div>
+
+  <!-- Shared export theme selection applies to HTML, PDF, and bulk exports. -->
+  <div class="section" id="theme-section" style="display:none;">
+    <div class="section-title">Export Theme (HTML &amp; PDF)</div>
+    <select id="export-theme" style="
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      background-color: var(--bg-secondary);
+      color: var(--text-primary);
+      font-size: 13px;
+      cursor: pointer;
+      accent-color: var(--ember-glow);
+    ">
+      <option value="default">☀️ Light (Default)</option>
+      <option value="dark">🌙 Dark Mode</option>
+      <option value="platform">🎨 Platform Colors</option>
+      <option value="cinderace">🔥 CinderACE Ember</option>
+    </select>
+  </div>
+
+  <!-- Notion destination picker (shown when Notion connected + format selected) -->
+  <div class="section" id="notion-section" style="display:none;">
+    <div class="section-title">Notion Destination</div>
+    <div id="notion-not-connected" style="font-size: 12px; color: var(--text-secondary); text-align: center; padding: 8px;">
+      Connect Notion in <a href="#" id="notion-goto-settings" style="color: var(--accent-color); text-decoration: underline; cursor: pointer;">⚙️ Settings</a> first
+    </div>
+    <div id="notion-page-picker" style="display:none;">
+      <div style="margin-bottom: 6px;">
+        <input type="text" id="notion-page-search" placeholder="Search pages..." style="
+          width: 100%;
+          padding: 6px 8px;
+          border: 1px solid var(--border-color);
+          border-radius: 4px;
+          background-color: var(--bg-secondary);
+          color: var(--text-primary);
+          font-size: 13px;
+          box-sizing: border-box;
+        ">
+      </div>
+      <select id="notion-page-select" style="
+        width: 100%;
+        padding: 6px 8px;
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        background-color: var(--bg-secondary);
+        color: var(--text-primary);
+        font-size: 13px;
+        cursor: pointer;
+      ">
+        <option value="">Select a page...</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Google Drive folder picker (shown when Drive connected + format selected) -->
+  <div class="section" id="gdrive-section" style="display:none;">
+    <div class="section-title">Google Drive Destination</div>
+    <div id="gdrive-not-connected" style="font-size: 12px; color: var(--text-secondary); text-align: center; padding: 8px;">
+      Connect Google Drive in <a href="#" id="gdrive-goto-settings" style="color: var(--accent-color); text-decoration: underline; cursor: pointer;">⚙️ Settings</a> first
+    </div>
+    <div id="gdrive-folder-picker" style="display:none;">
+      <div style="margin-bottom: 6px;">
+        <input type="text" id="gdrive-folder-search" placeholder="Search folders..." style="
+          width: 100%;
+          padding: 6px 8px;
+          border: 1px solid var(--border-color);
+          border-radius: 4px;
+          background-color: var(--bg-secondary);
+          color: var(--text-primary);
+          font-size: 13px;
+          box-sizing: border-box;
+        ">
+      </div>
+      <select id="gdrive-folder-select" style="
+        width: 100%;
+        padding: 6px 8px;
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        background-color: var(--bg-secondary);
+        color: var(--text-primary);
+        font-size: 13px;
+        cursor: pointer;
+      ">
+        <option value="">Root (My Drive)</option>
+      </select>
+      <div style="font-size: 11px; color: var(--text-secondary); margin-top: 4px;">Leave as root or pick a folder</div>
+    </div>
+  </div>
+
+  <!-- Dropbox folder picker (shown when Dropbox connected + destination selected) -->
+  <div class="section" id="dropbox-section" style="display:none;">
+    <div class="section-title">Dropbox Destination</div>
+    <div id="dropbox-not-connected" style="font-size: 12px; color: var(--text-secondary); text-align: center; padding: 8px;">
+      Connect Dropbox in <a href="#" id="dropbox-goto-settings" style="color: var(--accent-color); text-decoration: underline; cursor: pointer;">⚙️ Settings</a> first
+    </div>
+    <div id="dropbox-folder-picker" style="display:none;">
+      <div style="margin-bottom: 6px;">
+        <input type="text" id="dropbox-folder-search" placeholder="Search folders..." style="
+          width: 100%;
+          padding: 6px 8px;
+          border: 1px solid var(--border-color);
+          border-radius: 4px;
+          background-color: var(--bg-secondary);
+          color: var(--text-primary);
+          font-size: 13px;
+          box-sizing: border-box;
+        ">
+      </div>
+      <select id="dropbox-folder-select" style="
+        width: 100%;
+        padding: 6px 8px;
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        background-color: var(--bg-secondary);
+        color: var(--text-primary);
+        font-size: 13px;
+        cursor: pointer;
+      ">
+        <option value="">📂 Root (Dropbox)</option>
+      </select>
+      <div style="font-size: 11px; color: var(--text-secondary); margin-top: 4px;">Leave as root or pick a folder</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Custom Names</div>
+    <div class="input-group">
+      <div class="input-row">
+        <label for="user-name">User:</label>
+        <input type="text" id="user-name" placeholder="User">
+      </div>
+      <div class="input-row">
+        <label for="ai-name">AI:</label>
+        <input type="text" id="ai-name" placeholder="Assistant">
+      </div>
+      <div class="input-row">
+        <label for="thread-name">Export:</label>
+        <input type="text" id="thread-name" placeholder="Auto-detect from page">
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <label class="checkbox-label">
+      <input type="checkbox" id="save-preset">
+      Save as default preset
+      <span style="font-size: 10px; opacity: 0.6; margin-left: 4px;">(per platform)</span>
+    </label>
+    <label class="checkbox-label" id="include-images-label" style="margin-top: 6px; display: none;">
+      <input type="checkbox" id="include-images">
+      Include generated images
+    </label>
+    <label class="checkbox-label" id="diary-mode-label" style="margin-top: 6px; display: none;">
+      <input type="checkbox" id="diary-mode">
+      Export as diary entries
+    </label>
+    <label class="checkbox-label" id="include-audio-label" style="margin-top: 6px; display: none;">
+      <input type="checkbox" id="include-audio">
+      Include audio messages (downloads mp3 files)
+    </label>
+  </div>
+
+  <button id="export-btn">Export Conversation</button>
+  <button id="export-selfies-btn" style="display:none; width:100%; padding:10px; margin-top:8px; background:linear-gradient(135deg, #9333ea, #7c3aed); color:#fff; border:none; border-radius:4px; font-size:14px; font-weight:600; cursor:pointer; transition: opacity 0.2s, box-shadow 0.2s;">📸 Export Selfies</button>
+  <button id="export-videos-btn" style="display:none; width:100%; padding:10px; margin-top:8px; background:linear-gradient(135deg, #dc2626, #b91c1c); color:#fff; border:none; border-radius:4px; font-size:14px; font-weight:600; cursor:pointer; transition: opacity 0.2s, box-shadow 0.2s;">📹 Export Videos</button>
+  <button id="export-voice-calls-btn" style="display:none; width:100%; padding:10px; margin-top:8px; background:linear-gradient(135deg, #3b82f6, #2563eb); color:#fff; border:none; border-radius:4px; font-size:14px; font-weight:600; cursor:pointer; transition: opacity 0.2s, box-shadow 0.2s;">📞 Export Voice Calls</button>
+
+  <div id="status-message" class="status-message"></div>
+  </div><!-- .bottom-group -->
+  </div><!-- #view-export -->
+
+  <!-- ===== SETTINGS VIEW ===== -->
+  <div id="view-settings" style="display:none;">
+    <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
+      <button id="settings-back" style="
+        background: none;
+        border: none;
+        color: var(--text-secondary);
+        font-size: 18px;
+        cursor: pointer;
+        padding: 0 4px;
+      ">←</button>
+      <span style="font-size: 15px; font-weight: 600; color: var(--text-primary);">Integrations</span>
+    </div>
+
+    <!-- Notion Integration -->
+    <div class="section" style="margin-bottom: 12px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+        <span style="font-size: 14px; font-weight: 600;">📓 Notion</span>
+        <span id="settings-notion-status" style="font-size: 11px; padding: 2px 8px; border-radius: 10px; background: #333; color: #888;">Not connected</span>
+      </div>
+      <!-- Disconnected -->
+      <div id="settings-notion-disconnected">
+        <button id="settings-notion-connect" style="
+          width: 100%;
+          padding: 10px;
+          background: var(--bg-secondary);
+          color: var(--text-primary);
+          border: 1px solid var(--border-color);
+          border-radius: 6px;
+          font-size: 13px;
+          cursor: pointer;
+          transition: border-color 0.2s;
+        ">Connect Workspace</button>
+        <div style="font-size: 11px; color: var(--text-secondary); margin-top: 6px; text-align: center;">
+          Sign in through Chrome · Exports go directly to Notion
+        </div>
+      </div>
+      <!-- Connected -->
+      <div id="settings-notion-connected" style="display:none;">
+        <div style="
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 8px 10px;
+          background: var(--bg-secondary);
+          border: 1px solid var(--border-color);
+          border-radius: 6px;
+        ">
+          <span id="settings-notion-workspace" style="font-size: 13px; color: var(--text-primary);">My Workspace</span>
+          <button id="settings-notion-disconnect" style="
+            font-size: 11px;
+            background: none;
+            border: 1px solid #666;
+            color: var(--text-secondary);
+            border-radius: 4px;
+            padding: 3px 10px;
+            cursor: pointer;
+          ">Disconnect</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Google Drive Integration -->
+    <div class="section" style="margin-bottom: 12px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
+        <span style="font-size: 14px; font-weight: 600;">📁 Google Drive</span>
+        <span id="settings-gdrive-status" style="font-size: 11px; padding: 2px 8px; border-radius: 10px; background: #1a1a2e; color: var(--text-secondary);">Not connected</span>
+      </div>
+      <!-- Disconnected state -->
+      <div id="settings-gdrive-disconnected">
+        <button id="settings-gdrive-connect" style="
+          width: 100%;
+          padding: 8px;
+          background: linear-gradient(135deg, #4285f4, #34a853);
+          color: #fff;
+          border: none;
+          border-radius: 4px;
+          font-size: 13px;
+          font-weight: 600;
+          cursor: pointer;
+        ">Connect Google Drive</button>
+        <div style="font-size: 11px; color: var(--text-secondary); margin-top: 4px;">Uses your Chrome Google account · No passwords stored</div>
+      </div>
+      <!-- Connected state -->
+      <div id="settings-gdrive-connected" style="display:none;">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <span id="settings-gdrive-email" style="font-size: 13px; color: var(--text-primary);">user@gmail.com</span>
+          <button id="settings-gdrive-disconnect" style="
+            background: none;
+            border: 1px solid #666;
+            color: var(--text-secondary);
+            border-radius: 4px;
+            padding: 3px 10px;
+            cursor: pointer;
+          ">Disconnect</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dropbox -->
+    <div class="section" style="margin-bottom: 12px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
+        <span style="font-size: 14px; font-weight: 600;">📦 Dropbox</span>
+        <span id="settings-dropbox-status" style="font-size: 11px; padding: 2px 8px; border-radius: 10px; background: #1a1a2e; color: var(--text-secondary);">Not connected</span>
+      </div>
+      <!-- Disconnected state -->
+      <div id="settings-dropbox-disconnected">
+        <button id="settings-dropbox-connect" style="
+          width: 100%;
+          padding: 8px;
+          background: linear-gradient(135deg, #0061fe, #0d2481);
+          color: #fff;
+          border: none;
+          border-radius: 4px;
+          font-size: 13px;
+          font-weight: 600;
+          cursor: pointer;
+        ">Connect Dropbox</button>
+        <div style="font-size: 11px; color: var(--text-secondary); margin-top: 4px;">Save conversations to your Dropbox · No passwords stored</div>
+      </div>
+      <!-- Connected state -->
+      <div id="settings-dropbox-connected" style="display:none;">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <span id="settings-dropbox-email" style="font-size: 13px; color: var(--text-primary);">user@dropbox.com</span>
+          <button id="settings-dropbox-disconnect" style="
+            background: none;
+            border: 1px solid #666;
+            color: var(--text-secondary);
+            border-radius: 4px;
+            padding: 3px 10px;
+            cursor: pointer;
+          ">Disconnect</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="font-size: 11px; color: var(--text-secondary); text-align: center; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border-color);">
+      Cloud sign-in and token refresh use a Kindled Flame Studios relay. Local downloads don’t require sign-in. · <a href="https://kindledflamestudios.com/privacy" target="_blank" style="color: var(--accent-color);">Privacy Policy</a>
+    </div>
+  </div><!-- #view-settings -->
+
+  <!-- Side panel watermark (hidden in popup mode, shown in side panel via CSS) -->
+  <div class="sidepanel-brand" style="display:none;">
+    <img src="icons/kfs-logo.png" alt="Kindled Flame Studios">
+  </div>
+
+  </div><!-- .popup-inner -->
+
+    <script src="jszip.min.js"></script>
+    <script src="export-themes.js"></script>
+  <script src="media-fetch.js"></script>
+  <script src="notion-auth.js"></script>
+  <script src="notion-export.js"></script>
+  <script src="gdrive-auth.js"></script>
+  <script src="gdrive-export.js"></script>
+  <script src="dropbox-auth.js"></script>
+  <script src="dropbox-export.js"></script>
+  <script src="html-safe.js"></script>
+  <script src="export-core.js"></script>
+  <script src="platform-catalog.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

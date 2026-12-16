@@ -1,0 +1,364 @@
+{
+  "schemaVersion": "1.0",
+  "catalogVersion": 2,
+  "updatedAt": "2026-10-07",
+  "staleAfterDays": 90,
+  "evidenceScope": "Dated reports from the tester: the direct manual test of 2026-09-10 in his US test environment, user-accepted ChatGPT, Perplexity, DeepSeek and Character.ai work, a Mistral Brave retest reported on 2026-10-04, and the scoped Kindroid Brave acceptance reported on 2026-10-07. Account, region and build details are otherwise unknown except where scoped in an individual record. Each record scopes its evidence; these are single-observer observations, not global certification, claims about all accounts, regions, models, hosts or capabilities, or general live certification. Live per-platform certification (LIVE-01 through LIVE-14) is deferred to G2 (PLAT-08) and REL-02. Platform access observations and capability coverage are evidence about the tested scenario, never a global truth; 'unavailable' and 'region-unverified' entries must not be read as global bans or shutdowns.",
+  "platforms": [
+    {
+      "id": "claude",
+      "name": "Claude",
+      "adapter": {
+        "lifecycle": "supported",
+        "hosts": ["claude.ai"],
+        "note": "Unmentioned in the tester's 2026-09-10 defect list, i.e. functional in his tested scenarios. Individual capabilities and hosts beyond those scenarios are not certified."
+      },
+      "access": {
+        "observation": "accessible",
+        "observedDate": "2026-09-10",
+        "source": "user-report",
+        "scope": "The tester's tested scenarios on 2026-09-10 (US test environment).",
+        "note": "Functional because unmentioned in his defect list; all capabilities and hosts are not individually certified."
+      },
+      "capabilities": [
+        {
+          "id": "text",
+          "status": "observed-working",
+          "observedDate": "2026-09-10",
+          "source": "user-report",
+          "scope": "The tester's tested scenarios on 2026-09-10 (US test environment).",
+          "note": "Functional in the tested scenarios; scope is those scenarios, not every capability or host."
+        }
+      ]
+    },
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "adapter": {
+        "lifecycle": "supported",
+        "hosts": ["chat.openai.com", "chatgpt.com"],
+        "note": "The tester accepted/recorded the long-transcript capture fix as of 2026-10-01 after inspecting a full/max-length thread export with its beginning and end present. The 2026-09-10 first-exchange cutoff is the historical defect. Other hosts, models, accounts, branches and media are not individually certified."
+      },
+      "access": {
+        "observation": "accessible",
+        "observedDate": "2026-09-10",
+        "source": "user-report",
+        "scope": "The tester's tested scenario on 2026-09-10 (US test environment)."
+      },
+      "capabilities": [
+        {
+          "id": "text",
+          "status": "observed-working",
+          "observedDate": "2026-10-01",
+          "source": "user-report",
+          "scope": "The tester's inspected full/max-length thread export after the opening user message fix, accepted/recorded as of 2026-10-01.",
+          "note": "The inspected export included the beginning and end of the thread. All hosts, models, accounts, conversation branches and media are not individually certified. The earlier 2026-09-10 report recorded a first-exchange cutoff."
+        }
+      ]
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "adapter": {
+        "lifecycle": "supported",
+        "hosts": ["gemini.google.com"],
+        "note": "Unmentioned in the tester's 2026-09-10 defect list, i.e. functional in his tested scenarios. Images, thinking toggle, short turns and block boundaries are not individually certified."
+      },
+      "access": {
+        "observation": "accessible",
+        "observedDate": "2026-09-10",
+        "source": "user-report",
+        "scope": "The tester's tested scenarios on 2026-09-10 (US test environment).",
+        "note": "Functional because unmentioned in his defect list; all capabilities and hosts are not individually certified."
+      },
+      "capabilities": [
+        {
+          "id": "text",
+          "status": "observed-working",
+          "observedDate": "2026-09-10",
+          "source": "user-report",
+          "scope": "The tester's tested scenarios on 2026-09-10 (US test environment).",
+          "note": "Functional in the tested scenarios; scope is those scenarios, not every capability or host."
+        }
+      ]
+    },
+    {
+      "id": "grok",
+      "name": "Grok",
+      "adapter": {
+        "lifecycle": "supported",
+        "hosts": ["grok.x.ai", "grok.com", "grok.x.com"],
+        "note": "Unmentioned in the tester's 2026-09-10 defect list, i.e. functional in his tested scenarios. Empty-result propagation, image-only messages and per-host resource agreement are not certified here."
+      },
+      "access": {
+        "observation": "accessible",
+        "observedDate": "2026-09-10",
+        "source": "user-report",
+        "scope": "The tester's tested scenarios on 2026-09-10 (US test environment).",
+        "note": "Functional because unmentioned in his defect list; all capabilities and hosts are not individually certified."
+      },
+      "capabilities": [
+        {
+          "id": "text",
+          "status": "observed-working",
+          "observedDate": "2026-09-10",
+          "source": "user-report",
+          "scope": "The tester's tested scenarios on 2026-09-10 (US test environment).",
+          "note": "Functional in the tested scenarios; multi-agent capture and edge cases are not re-certified by this observation."
+        }
+      ]
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "adapter": {
+        "lifecycle": "supported",
+        "hosts": ["chat.deepseek.com"],
+        "note": "PLAT-03 was accepted by the user as complete on 2026-10-01. The scoped report says text capture was clean and thinking appeared on several attempts; test conditions were not specified. Numeric preservation has fixture evidence only; this acceptance is not general live certification. Further thinking diagnosis is deferred."
+      },
+      "access": {
+        "observation": "accessible",
+        "observedDate": "2026-09-10",
+        "source": "user-report",
+        "scope": "The tester's tested scenario on 2026-09-10 (US test environment)."
+      },
+      "capabilities": [
+        {
+          "id": "reasoning",
+          "status": "observed-working",
+          "observedDate": "2026-10-01",
+          "source": "user-report",
+          "scope": "User report recorded on 2026-10-01: thinking appeared on several attempts. Test conditions, model/mode, completeness and consistency were not specified; further thinking diagnosis is deferred.",
+          "note": "This scoped report updates the historical 2026-09-10 report that thinking was missing. The user accepted the bounded work as complete on 2026-10-01; this does not establish general availability or completeness."
+        },
+        {
+          "id": "text",
+          "status": "observed-working",
+          "observedDate": "2026-10-01",
+          "source": "user-report",
+          "scope": "User report recorded on 2026-10-01: text capture was clean. Test conditions were not specified.",
+          "note": "The user accepted the bounded work as complete on 2026-10-01; this does not establish general text-capture coverage."
+        }
+      ]
+    },
+    {
+      "id": "perplexity",
+      "name": "Perplexity",
+      "adapter": {
+        "lifecycle": "supported",
+        "hosts": ["www.perplexity.ai"],
+        "note": "Brave conversation extraction, bulk export and improved PDF were accepted/recorded by the tester as of 2026-10-01. Comet remains blocked by its browser-specific ExtensionsSettings policy preventing page scripting. The 2026-09-10 missing-receiver defect is historical. This is not general browser certification."
+      },
+      "access": {
+        "observation": "accessible",
+        "observedDate": "2026-10-01",
+        "source": "user-report",
+        "scope": "The tester's accepted Brave browser extraction scenario, recorded as of 2026-10-01.",
+        "note": "Comet still blocks page scripting through its browser-specific ExtensionsSettings policy; this is not a general Perplexity access claim."
+      },
+      "capabilities": [
+        {
+          "id": "text",
+          "status": "observed-working",
+          "observedDate": "2026-10-01",
+          "source": "user-report",
+          "scope": "The tester's accepted Brave conversation extraction, bulk export and improved PDF, recorded as of 2026-10-01.",
+          "note": "User-accepted behavior in Brave; automated and synthetic fixture results are separate evidence and do not establish live certification in other browsers. The 2026-09-10 missing-receiver error is historical."
+        }
+      ]
+    },
+    {
+      "id": "qwen",
+      "name": "Qwen",
+      "adapter": {
+        "lifecycle": "experimental",
+        "hosts": ["chat.qwen.ai"],
+        "note": "Testing is deferred until the tester has suitable VPN/access; no new Qwen validation or capability claim is made."
+      },
+      "access": {
+        "observation": "region-unverified",
+        "observedDate": "2026-09-10",
+        "source": "user-report",
+        "scope": "The tester's tested environment on 2026-09-10 (US); follow-up validation deferred pending VPN/access.",
+        "note": "Inaccessible in the tester's US test environment. This is NOT a claim of a global ban or that the platform is dead; availability elsewhere is unverified. Further testing is deferred until suitable VPN/access is available."
+      },
+      "capabilities": [
+        {
+          "id": "text",
+          "status": "unverified",
+          "observedDate": "2026-09-10",
+          "source": "user-report",
+          "scope": "Not testable in the observed US environment on 2026-09-10.",
+          "note": "No capability claim is made from the access observation."
+        }
+      ]
+    },
+    {
+      "id": "copilot",
+      "name": "Copilot",
+      "adapter": {
+        "lifecycle": "supported",
+        "hosts": ["copilot.microsoft.com", "m365.cloud.microsoft"],
+        "note": "Unmentioned in the tester's 2026-09-10 defect list, i.e. functional in his tested scenarios. Consumer Copilot evidence must not be inherited as M365 certification (PLAT-08)."
+      },
+      "access": {
+        "observation": "accessible",
+        "observedDate": "2026-09-10",
+        "source": "user-report",
+        "scope": "The tester's tested scenarios on 2026-09-10 (US test environment).",
+        "note": "Functional because unmentioned in his defect list; all capabilities and hosts are not individually certified."
+      },
+      "capabilities": [
+        {
+          "id": "text",
+          "status": "observed-working",
+          "observedDate": "2026-09-10",
+          "source": "user-report",
+          "scope": "The tester's tested consumer-Copilot scenarios on 2026-09-10 (US test environment).",
+          "note": "Functional in the tested scenarios; M365 host capability is NOT certified by this observation."
+        }
+      ]
+    },
+    {
+      "id": "kindroid",
+      "name": "Kindroid",
+      "adapter": {
+        "lifecycle": "supported",
+        "hosts": ["kindroid.ai"],
+        "note": "On 2026-10-07 the user accepted build f9cc3cc for the tested one-to-one Kindroid V2 Brave extraction, including full call transcripts in the conversation, selected-format standalone call export, and the Kin title fallback; PLAT-07 is complete for this scope. Earlier reports remain historical: on 2026-10-05 the user found missing MP3s/full calls, and on 2026-10-06 sanitized reports showed 11 Images cards, six saved Videos thumbnails with a playable MP4/poster viewer, and 35 role-aligned transcript rows. Synthetic public-listener and ZIP coverage includes owned photo/video extraction and bounded voice-call transcript export; a disposable native Brave fixture verifies scroll-triggered older-chat and transcript-page loading, order, repeated turns, and dialog cleanup. No transcript/chat end marker exists, so unseen history and transcript/gallery boundaries remain partial and unverified; group coverage is not claimed. The user reported recovery of six bulk audio files, with one voice-note source still unverified and recorded as skipped. Its receipt remains visible; acceptance does not certify that missing audio item, every message, all media, accounts, models, or environments. Visible recap previews remain one conversation event; the legacy route remains separate."
+      },
+      "access": {
+        "observation": "accessible",
+        "observedDate": "2026-09-10",
+        "source": "user-report",
+        "scope": "The tester's tested environment on 2026-09-10 (US).",
+        "note": "Site reachable but completely redesigned as observed on 2026-09-10."
+      },
+      "capabilities": [
+        {
+          "id": "text",
+          "status": "observed-working",
+          "observedDate": "2026-10-07",
+          "source": "user-report",
+          "scope": "User report on 2026-10-07: one-to-one Kindroid V2 Brave extraction using accepted build f9cc3cc; no group or unseen-history coverage implied.",
+          "note": "The user accepted the tested one-to-one V2 Brave extraction and full-call/title follow-up on 2026-10-07. Earlier sanitized reports sampled 11 Images cards, six saved Videos thumbnails with an owned playable MP4/poster viewer, and 35 opened transcript rows; public listener, formatter, ZIP, and disposable native Brave fixtures cover the implementation paths. One voice-note source was still unverified after the user reported six recovered audio files; it remains skipped with a receipt. No oldest/newest chat or transcript end marker exists, and gallery/transcript/unseen-history boundaries plus group coverage remain unverified. This acceptance is scoped to the user's tested one-to-one scenario and does not certify every message, audio item, account, model, browser, or environment."
+        }
+      ]
+    },
+    {
+      "id": "nomi",
+      "name": "Nomi",
+      "adapter": {
+        "lifecycle": "supported",
+        "hosts": ["beta.nomi.ai", "nomi.ai"],
+        "note": "The user accepted build 0b30490 in Brave on 2026-10-05 for one full tested conversation, including recovered user text and in-conversation images, and accepted build dec42d5 for the tested photo album. Current user-body structure was fixture-verified from a sanitized DOM report; bulk ZIP includes captured images regardless of the single-export checkbox and bounded WebP normalization to validated PNG has synthetic bridge/caller evidence. Requested-history coverage across unseen content remains unverified. Nomi video export is unverified/deferred because no source was observed and video subscriptions cannot be live-tested; the unsupported video control is hidden."
+      },
+      "access": {
+        "observation": "accessible",
+        "observedDate": "2026-09-10",
+        "source": "user-report",
+        "scope": "The tester's tested scenario on 2026-09-10 (US test environment)."
+      },
+      "capabilities": [
+        {
+          "id": "text",
+          "status": "partial",
+          "observedDate": "2026-10-05",
+          "source": "user-report",
+          "scope": "One full tested conversation accepted by the user in Brave on 2026-10-05; no cross-thread or unseen-history coverage implied.",
+          "note": "User accepted one full tested conversation with actual user text and in-conversation images after the marked-structure parser correction, plus the tested photo-album export in build dec42d5. Bulk image handling and WebP normalization have synthetic coverage. Requested-history coverage across unseen content remains unverified. Video export remains unverified/deferred because no source was observed and subscriptions cannot be tested; its unsupported button is hidden."
+        }
+      ]
+    },
+    {
+      "id": "characterai",
+      "name": "Character.ai",
+      "adapter": {
+        "lifecycle": "supported",
+        "hosts": ["character.ai"],
+        "note": "The user accepted the PLAT-04 derived character-name title fallback as complete on 2026-10-01. This remains a derived title, not a captured site conversation title."
+      },
+      "access": {
+        "observation": "accessible",
+        "observedDate": "2026-09-10",
+        "source": "user-report",
+        "scope": "The tester's tested scenario on 2026-09-10 (US test environment)."
+      },
+      "capabilities": [
+        {
+          "id": "text",
+          "status": "observed-working",
+          "observedDate": "2026-09-10",
+          "source": "user-report",
+          "scope": "The tester's tested scenario on 2026-09-10 (US test environment).",
+          "note": "Text extraction worked in the tested scenario."
+        },
+        {
+          "id": "metadata",
+          "status": "observed-working",
+          "observedDate": "2026-10-01",
+          "source": "user-report",
+          "scope": "User acceptance recorded on 2026-10-01: the derived character-name title fallback was accepted as complete.",
+          "note": "The exported title remains derived from the character name and is not a captured site conversation title."
+        }
+      ]
+    },
+    {
+      "id": "mistral",
+      "name": "Mistral",
+      "adapter": {
+        "lifecycle": "supported",
+        "hosts": ["chat.mistral.ai"],
+        "note": "On 2026-10-04, the tester accepted build eb4ba9b in Brave for the tested conversation: it pans to the top and bottom normally, the earthquake-like shaking is gone, and the export looks intact. This closes the bounce/capture repair for this test only; it does not individually certify every thinking byte or other accounts/models. The earlier 039aa3e retest shook; the passive probe traced an empty old scroll target and toggles of already-mounted reasoning. The separate legacy whitespace issue remains unverified. No claim of invisible capture until demonstrated."
+      },
+      "access": {
+        "observation": "accessible",
+        "observedDate": "2026-09-10",
+        "source": "user-report",
+        "scope": "The tester's tested scenario on 2026-09-10 (US test environment)."
+      },
+      "capabilities": [
+        {
+          "id": "text",
+          "status": "observed-working",
+          "observedDate": "2026-10-04",
+          "source": "user-report",
+          "scope": "The tester's 2026-10-04 Brave retest of build eb4ba9b: the tested conversation panned to the top and bottom normally, shaking was gone, and the export looked intact.",
+          "note": "User acceptance closes the bounce/capture repair for this test and reported output only; it does not individually certify every thinking byte or other accounts/models."
+        }
+      ]
+    },
+    {
+      "id": "pi",
+      "name": "Pi",
+      "adapter": {
+        "lifecycle": "supported",
+        "hosts": ["pi.ai"],
+        "note": "Works in the tested scenario. Demand/value uncertainty is a product judgment, NOT a capability failure."
+      },
+      "access": {
+        "observation": "accessible",
+        "observedDate": "2026-09-10",
+        "source": "user-report",
+        "scope": "The tester's tested scenario on 2026-09-10 (US test environment)."
+      },
+      "capabilities": [
+        {
+          "id": "text",
+          "status": "observed-working",
+          "observedDate": "2026-09-10",
+          "source": "user-report",
+          "scope": "The tester's tested scenario on 2026-09-10 (US test environment).",
+          "note": "Works in the tested scenario. Demand/value uncertainty is a product judgment, not a capability failure."
+        }
+      ]
+    }
+  ],
+  "postContainmentCandidates": [
+    {
+      "id": "kimi",
+      "name": "Kimi",
+      "note": "Post-containment candidate ONLY. Kimi is NOT a current adapter: no scraper, no host permission, no button, and no current-support claim exists or may be implied. Adding it requires its own gated work; the current platform count stays 13."
+    }
+  ]
+}

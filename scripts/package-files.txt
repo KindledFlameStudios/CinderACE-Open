@@ -1,0 +1,112 @@
+# CinderACE store-package inventory — the ONE source of truth for packaging.
+#
+# REL-01: this file replaces the duplicated hand-maintained zip lists. Both
+#   package.sh  (bash)  and  scripts/package.ps1  (PowerShell)  consume it,
+#   and scripts/verify-package.js enforces it against the built ZIP.
+#
+# Rules:
+#   - One relative POSIX path per line — every shipped FILE listed explicitly
+#     (including each icon). No broad directories, globs, or trailing slashes:
+#     a broad entry could silently pull unrelated repo files into the ZIP.
+#   - '#' comments and blank lines are ignored by both packaging scripts.
+#   - Never list tests/, scripts/, ordinary *.md docs, package.json, *.map, git data,
+#     or generated evidence; the required pdf-lib.LICENSE.md is the sole Markdown license exception.
+#     Diagnostic/dev-only files are also forbidden. The verifier
+#     fails the build if any of those appear in the ZIP.
+#   - Order is semantic (manifest, worker, pages, shared helpers, catalog,
+#     vendored lib, connectors, scrapers, fiber extracts, icons); packaging
+#     ZIP entry order follows this file so both platforms agree.
+
+# --- extension manifest ---
+manifest.json
+LICENSE
+THIRD-PARTY.txt
+
+# --- service worker (runtime code) ---
+background.js
+
+# --- extension pages (popup doubles as the side panel) ---
+popup.html
+popup.js
+settings.html
+settings.js
+
+# --- shared runtime helpers (load before every consumer) ---
+html-safe.js
+export-core.js
+media-fetch.js
+export-themes.js
+pdf-export.js
+
+# --- dated capability catalog (seam + bundled data) ---
+platform-catalog.js
+platform-catalog.json
+
+# --- vendored pinned libraries (licenses bundled; pdf-lib source-map trailer removed) ---
+jszip.min.js
+pdf-lib.min.js
+pdf-lib.LICENSE.md
+fontkit.min.js
+fontkit.LICENSE.txt
+fonts/NotoSans-wdth-wght.ttf
+fonts/NotoSans.OFL.txt
+fonts/NotoSansSymbols-wght.ttf
+fonts/NotoSansSymbols.OFL.txt
+fonts/NotoSansSymbols2-Regular.ttf
+fonts/NotoSansSymbols2.OFL.txt
+fonts/NotoSansMono-wdth-wght.ttf
+fonts/NotoSansMono.OFL.txt
+fonts/NotoEmoji-wght.ttf
+fonts/NotoEmoji.OFL.txt
+
+# --- cloud connectors (auth + export pairs) ---
+notion-auth.js
+notion-export.js
+gdrive-auth.js
+gdrive-export.js
+dropbox-auth.js
+dropbox-export.js
+
+# --- platform content scripts (13 current adapters) ---
+claude-scraper.js
+chatgpt-scraper.js
+gemini-scraper.js
+grok-scraper.js
+deepseek-scraper.js
+perplexity-scraper.js
+perplexity-scroll-guard.js
+kindroid-audio-bridge.js
+qwen-scraper.js
+copilot-scraper.js
+kindroid-scraper.js
+nomi-scraper.js
+characterai-scraper.js
+mistral-scraper.js
+pi-scraper.js
+
+# --- injected fiber-extract helpers (web_accessible_resources) ---
+grok-fiber-extract.js
+qwen-fiber-extract.js
+
+# --- action/manifest icons (referenced by manifest.json) ---
+icons/icon16.png
+icons/icon48.png
+icons/icon128.png
+
+# --- branding icon (referenced by popup.html) ---
+icons/kfs-logo.png
+
+# --- per-platform icons (referenced by popup.html, one per adapter) ---
+icons/platforms/claude.png
+icons/platforms/chatgpt.png
+icons/platforms/gemini.png
+icons/platforms/grok.png
+icons/platforms/deepseek.png
+icons/platforms/perplexity.png
+icons/platforms/qwen.png
+icons/platforms/copilot.png
+icons/platforms/kindroid.png
+icons/platforms/nomi.png
+icons/platforms/characterai.png
+icons/platforms/mistral.png
+icons/platforms/pi.png
